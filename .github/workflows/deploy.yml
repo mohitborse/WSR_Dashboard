@@ -1,3 +1,4 @@
+
 name: Deploy Angular to GitHub Pages
 
 on:
@@ -24,18 +25,22 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
+      # 1. Checkout source code
       - name: Checkout code
         uses: actions/checkout@v4
 
+      # 2. Setup Node.js
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
 
+      # 3. Install dependencies
       - name: Install dependencies
         run: npm ci
 
+      # 4. Configure Supabase
       - name: Configure Supabase environment
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
@@ -44,12 +49,12 @@ jobs:
           set -e
 
           if [ -z "$SUPABASE_URL" ]; then
-            echo "Error: SUPABASE_URL secret is missing or empty."
+            echo "SUPABASE_URL secret is missing"
             exit 1
           fi
 
           if [ -z "$SUPABASE_ANON_KEY" ]; then
-            echo "Error: SUPABASE_ANON_KEY secret is missing or empty."
+            echo "SUPABASE_ANON_KEY secret is missing"
             exit 1
           fi
 
@@ -63,16 +68,41 @@ jobs:
           };
           EOF
 
-          echo "Supabase environment file created."
+          echo "Supabase environment configured"
 
+      # 5. Build Angular application
       - name: Build Angular application
         run: npm run build -- --base-href /WSR_Dashboard/
 
+      # 6. Verify Angular build output
+      - name: Verify build output
+        run: |
+          echo "Checking Angular build output..."
+
+          if [ ! -d "dist/wsr-dashboard/browser" ]; then
+            echo "ERROR: Build directory not found!"
+            echo "Available dist folders:"
+            find dist -maxdepth 4 -type d || true
+            exit 1
+          fi
+
+          if [ ! -f "dist/wsr-dashboard/browser/index.html" ]; then
+            echo "ERROR: index.html not found!"
+            exit 1
+          fi
+
+          echo "Build output verified successfully"
+          ls -la dist/wsr-dashboard/browser
+
+      # 7. Upload GitHub Pages artifact
       - name: Upload build output
         uses: actions/upload-pages-artifact@v4
         with:
+          name: github-pages
           path: dist/wsr-dashboard/browser
+          retention-days: 7
 
+      # 8. Deploy to GitHub Pages
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
