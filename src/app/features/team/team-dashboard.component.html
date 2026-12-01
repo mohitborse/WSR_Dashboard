@@ -1,0 +1,649 @@
+@let s = svc.summary();
+
+<!-- ================= HEADER ================= -->
+
+<header class="top">
+  <div>
+    <h1>Team Structure</h1>
+    <p class="sub">
+      Engineering Organisation hierarchy, team members and resource allocation.
+      Changes update the dashboard live.
+    </p>
+  </div>
+
+  <div class="actions">
+    <input class="search" type="search" placeholder="Search team or person..." [ngModel]="query()"
+      (ngModelChange)="query.set($event)" />
+
+    @if (viewMode() === 'hierarchy') {
+    <button class="btn" type="button" (click)="setAll(false)">
+      Expand all
+    </button>
+
+    <button class="btn" type="button" (click)="setAll(true)">
+      Collapse all
+    </button>
+    }
+
+    <button class="btn ghost" type="button" (click)="confirmReset()">
+      Reset data
+    </button>
+  </div>
+</header>
+
+<!-- ================= VIEW SWITCHER ================= -->
+
+<div class="view-switcher">
+  <div class="view-toggle" role="group" aria-label="Organisation view">
+
+    <button type="button" class="view-btn" [class.active]="viewMode() === 'hierarchy'"
+      [attr.aria-pressed]="viewMode() === 'hierarchy'" (click)="setView('hierarchy')">
+      ☷ Hierarchy View
+    </button>
+
+    <button type="button" class="view-btn" [class.active]="viewMode() === 'cards'"
+      [attr.aria-pressed]="viewMode() === 'cards'" (click)="setView('cards')">
+      ▦ Team Card View
+    </button>
+
+  </div>
+</div>
+
+<!-- ================= MAIN LAYOUT ================= -->
+
+<main class="layout">
+
+  <div class="organisation-content">
+
+    <div class="card-kpis">
+
+      <div class="card-kpi">
+        <b>{{ s.teams }}</b>
+        <span>Teams</span>
+      </div>
+
+      <div class="card-kpi">
+        <b>{{ s.headcount }}</b>
+        <span>Memberships</span>
+      </div>
+
+      <!-- TOTAL DEVELOPERS -->
+      <div class="card-kpi">
+        <b>{{ s.dev }}</b>
+        <span>Dev</span>
+      </div>
+
+      <!-- TOTAL QA -->
+      <div class="card-kpi">
+        <b>{{ s.qa }}</b>
+        <span>QA</span>
+      </div>
+
+      <!-- NITOR DEVELOPERS -->
+      <div class="card-kpi">
+        <b>{{ s.nitorDev }}</b>
+        <span>Nitor Dev</span>
+      </div>
+
+      <!-- VENDOR RESOURCES -->
+      <div class="card-kpi">
+        <b>{{ s.vendor }}</b>
+        <span>Vendor</span>
+      </div>
+
+      <!-- NITOR QA -->
+      <div class="card-kpi">
+        <b>{{ s.nitorQA }}</b>
+        <span>Nitor QA</span>
+      </div>
+
+    </div>
+
+    <!-- =========================================== -->
+    <!-- HIERARCHY VIEW -->
+    <!-- =========================================== -->
+
+    @if (viewMode() === 'hierarchy') {
+
+    <section class="tree-wrap">
+
+      <ul class="tree">
+        <li class="root">
+
+          <div class="node root-node">
+            Engineering Organisation
+
+            <span class="count">
+              {{ s.teams }} teams · {{ s.headcount }} memberships
+            </span>
+          </div>
+
+          <ul>
+
+            @for (t of svc.teams(); track t.id) {
+
+            @if (visible(t)) {
+
+            <li>
+
+              <div class="node team-node">
+
+                <button type="button" class="chev" (click)="toggle(t.id)" [attr.aria-expanded]="!collapsed().has(t.id)"
+                  [attr.aria-label]="'Toggle ' + t.name">
+                  {{ collapsed().has(t.id) ? '▸' : '▾' }}
+                </button>
+
+                <strong class="tname" [class.hit]="hit(t.name)">
+                  {{ t.name }}
+                </strong>
+
+                <span class="count">
+                  {{ t.members.length }}
+                </span>
+
+                <button type="button" class="x" (click)="confirmRemoveTeam(t)">
+                  Remove team
+                </button>
+
+              </div>
+
+              @if (!collapsed().has(t.id)) {
+
+              <ul>
+
+                <!-- LEADERSHIP -->
+
+                @if (t.leads.length) {
+
+                <li>
+                  <div class="node group-node">
+                    Leadership
+                    <span class="count">
+                      {{ t.leads.length }}
+                    </span>
+                  </div>
+
+                  <ul>
+                    @for (l of t.leads; track l.id) {
+
+                    <li>
+                      <div class="node person lead">
+
+                        <span class="role">
+                          {{ l.role }}
+                        </span>
+
+                        <span [class.hit]="hit(l.name)">
+                          {{ l.name }}
+                        </span>
+
+                        <button type="button" class="x" [attr.aria-label]="'Remove ' + l.name"
+                          (click)="svc.removeLead(t.id, l.id)">
+                          ×
+                        </button>
+
+                      </div>
+                    </li>
+
+                    }
+                  </ul>
+                </li>
+
+                }
+
+                <!-- DEV / QA / OTHER GROUPS -->
+
+                @for (g of groups; track g) {
+
+                @if (inGroup(t, g).length) {
+
+                <li>
+
+                  <div class="node group-node">
+                    {{ groupLabel(g) }}
+
+                    <span class="count">
+                      {{ inGroup(t, g).length }}
+                    </span>
+                  </div>
+
+                  <ul>
+
+                    @for (m of inGroup(t, g); track m.id) {
+
+                    <li>
+
+                      <div class="node person">
+
+                        <span [class.hit]="hit(m.name)">
+                          {{ m.name }}
+                        </span>
+
+                        @if (m.title) {
+                        <em class="title">
+                          {{ m.title }}
+                        </em>
+                        }
+
+                        <span class="pill" [ngClass]="resClass(m.resource)">
+                          {{ m.resource }}
+                        </span>
+
+                        <button type="button" class="x" [attr.aria-label]="'Remove ' + m.name"
+                          (click)="svc.removeMember(t.id, m.id)">
+                          ×
+                        </button>
+
+                      </div>
+
+                    </li>
+
+                    }
+
+                  </ul>
+
+                </li>
+
+                }
+
+                }
+
+                <!-- ADD MEMBER -->
+
+                <li>
+
+                  <div class="add">
+
+                    <input placeholder="Name" aria-label="Member name" [(ngModel)]="draft(t.id).name"
+                      (keydown.enter)="add(t.id)" />
+
+                    <select aria-label="Role" [(ngModel)]="draft(t.id).role">
+
+                      <optgroup label="Team">
+                        @for (g of groups; track g) {
+                        <option [value]="g">
+                          {{ groupLabel(g) }}
+                        </option>
+                        }
+                      </optgroup>
+
+                      <optgroup label="Leadership">
+                        @for (r of leadRoles; track r) {
+                        <option [value]="r">
+                          {{ r }}
+                        </option>
+                        }
+                      </optgroup>
+
+                    </select>
+
+                    <input list="res-list" placeholder="Resource type" aria-label="Resource type"
+                      [(ngModel)]="draft(t.id).resource" />
+
+                    <input placeholder="Title (optional)" aria-label="Title" [(ngModel)]="draft(t.id).title" />
+
+                    <button type="button" class="btn primary" (click)="add(t.id)">
+                      + Add
+                    </button>
+
+                  </div>
+
+                </li>
+
+              </ul>
+
+              }
+
+            </li>
+
+            }
+
+            }
+
+            <!-- ADD TEAM -->
+
+            <li>
+
+              <div class="add">
+
+                <input placeholder="New team name" aria-label="New team name" [(ngModel)]="newTeamName"
+                  (keydown.enter)="addTeam()" />
+
+                <button type="button" class="btn primary" (click)="addTeam()">
+                  + Add team
+                </button>
+
+              </div>
+
+            </li>
+
+          </ul>
+
+        </li>
+      </ul>
+
+      <datalist id="res-list">
+        @for (r of svc.resourceTypes(); track r) {
+        <option [value]="r"></option>
+        }
+      </datalist>
+
+    </section>
+
+    } @else {
+
+    <!-- =========================================== -->
+    <!-- TEAM CARD VIEW -->
+    <!-- =========================================== -->
+
+    <!-- =============== TEAM CARD VIEW =============== -->
+
+    <section class="organisation-cards">
+
+      <!-- TOP KPI CARDS -->
+
+
+
+      <!-- TEAM GRID -->
+
+      <div class="team-card-grid">
+
+        @for (team of svc.teams(); track team.id) {
+
+        @if (visible(team)) {
+
+        <article class="team-card">
+
+          <!-- TEAM HEADER -->
+
+          <div class="card-header">
+
+            <h3>{{ team.name }}</h3>
+
+            <span class="member-count">
+              {{ team.members.length }} members
+            </span>
+
+          </div>
+
+          <div class="card-body">
+
+            <!-- LEADERSHIP -->
+
+            <div class="leadership-section">
+
+              @for (lead of team.leads; track lead.id) {
+
+              <div class="lead-row">
+
+                <span class="lead-role">
+                  {{ lead.role }}
+                </span>
+
+                <strong>
+                  {{ lead.name }}
+                </strong>
+
+              </div>
+
+              } @empty {
+
+              <p class="empty-text">
+                Leadership not specified
+              </p>
+
+              }
+
+            </div>
+
+            <!-- DEV / QA / OTHER BADGES -->
+
+            <div class="team-stats">
+
+              <span class="stat-chip">
+                Dev: {{ getTeamCount(team, 'Dev') }}
+              </span>
+
+              <span class="stat-chip">
+                QA: {{ getTeamCount(team, 'QA') }}
+              </span>
+
+              <span class="stat-chip">
+                Other: {{ getTeamCount(team, 'Other') }}
+              </span>
+
+            </div>
+
+            <!-- RESOURCE ALLOCATION -->
+
+            <div class="resource-line">
+
+              <span>Resources:</span>
+
+              @for (
+              resource of getTeamResources(team);
+              track resource.name;
+              let last = $last
+              ) {
+
+              <span>
+                {{ resource.name }} {{ resource.count }}
+                @if (!last) {
+                ·
+                }
+              </span>
+
+              } @empty {
+
+              <span>None</span>
+
+              }
+
+            </div>
+
+            <!-- VIEW MEMBERS BUTTON -->
+
+            <details class="card-details">
+
+              <summary>View members</summary>
+
+              <div class="members-content">
+
+                @for (group of groups; track group) {
+
+                @if (inGroup(team, group).length) {
+
+                <h4>{{ groupLabel(group) }}</h4>
+
+                @for (
+                member of inGroup(team, group);
+                track member.id
+                ) {
+
+                <div class="card-member-row">
+
+                  <div>
+                    <strong>{{ member.name }}</strong>
+
+                    @if (member.title) {
+                    <small>{{ member.title }}</small>
+                    }
+                  </div>
+
+                  <span class="pill" [ngClass]="resClass(member.resource)">
+                    {{ member.resource }}
+                  </span>
+
+                </div>
+
+                }
+
+                }
+
+                }
+
+                @if (!team.members.length) {
+                <p class="empty-text">
+                  No members assigned
+                </p>
+                }
+
+              </div>
+
+            </details>
+
+          </div>
+        </article>
+        }
+        }
+      </div>
+    </section>
+
+    }
+
+  </div>
+
+  <!-- =========================================== -->
+  <!-- SUMMARY: VISIBLE IN BOTH VIEWS -->
+  <!-- =========================================== -->
+
+  <aside class="summary">
+
+    <h2>Engineering Organisation Summary</h2>
+
+    <!-- KPI CARDS -->
+    <!-- 
+    <div class="kpis">
+
+      <div class="kpi">
+        <b>{{ s.teams }}</b>
+        <span>Total Teams</span>
+      </div>
+
+      <div class="kpi">
+        <b>{{ s.headcount }}</b>
+        <span>Total Memberships</span>
+      </div>
+
+      <div class="kpi">
+        <b>{{ s.unique }}</b>
+        <span>Unique People</span>
+      </div>
+
+      <div class="kpi">
+        <b>{{ s.dev }}</b>
+        <span>Developers</span>
+      </div>
+
+      <div class="kpi">
+        <b>{{ s.qa }}</b>
+        <span>QA Members</span>
+      </div>
+
+      <div class="kpi">
+        <b>{{ s.other }}</b>
+        <span>Other Members</span>
+      </div>
+
+      <div class="kpi">
+        <b>{{ totalLeads() }}</b>
+        <span>Leadership Assignments</span>
+      </div>
+
+    </div> -->
+
+    <!-- RESOURCE DISTRIBUTION -->
+
+    <h3>Resource Distribution</h3>
+
+    @for (r of s.byResource; track r.name) {
+
+    <div class="bar-row">
+
+      <span class="pill" [ngClass]="resClass(r.name)">
+        {{ r.name }}
+      </span>
+
+      <div class="bar">
+
+        <div class="fill" [ngClass]="resClass(r.name)" [style.width.%]="r.pct">
+        </div>
+
+      </div>
+
+      <span class="num">
+        {{ r.count }} · {{ r.pct }}%
+      </span>
+
+    </div>
+
+    }
+
+    <!-- KEY INSIGHTS -->
+
+    <h3>Key Insights</h3>
+
+    <ul class="insights">
+
+      @for (insight of s.insights; track insight) {
+      <li>{{ insight }}</li>
+      }
+
+    </ul>
+
+    <!-- TEAM SUMMARY -->
+
+    <h3>Team-wise Resource Summary</h3>
+
+    <div class="table-scroll">
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>Team</th>
+            <th>Total</th>
+            <th>Dev</th>
+            <th>QA</th>
+            <th>Other</th>
+            <th>Leads</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          @for (r of s.rows; track r.id) {
+
+          <tr>
+            <td>{{ r.name }}</td>
+            <td><strong>{{ r.total }}</strong></td>
+            <td>{{ r.dev }}</td>
+            <td>{{ r.qa }}</td>
+            <td>{{ r.other }}</td>
+            <td>{{ r.leads }}</td>
+          </tr>
+
+          }
+
+        </tbody>
+
+        <tfoot>
+
+          <tr class="total-row">
+            <th>Grand Total</th>
+            <th>{{ s.headcount }}</th>
+            <th>{{ s.dev }}</th>
+            <th>{{ s.qa }}</th>
+            <th>{{ s.other }}</th>
+            <th>{{ totalLeads() }}</th>
+          </tr>
+
+        </tfoot>
+
+      </table>
+
+    </div>
+
+  </aside>
+
+</main>

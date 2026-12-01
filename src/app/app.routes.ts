@@ -64,6 +64,16 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./features/release-planner/release-planner.component').then((m) => m.ReleasePlannerComponent),
       },
+      {
+        path: 'leave-tracker',
+        loadComponent: () =>
+          import('./features/leave-tracker/leave-tracker.component').then((m) => m.LeaveTrackerComponent),
+      },
+      {
+        path: 'teams-dashboard',
+        loadComponent: () =>
+          import('./features/team/team-dashboard.component').then((m) => m.TeamDashboardComponent),
+      }
     ],
   },
   { path: '**', redirectTo: 'dashboard' },

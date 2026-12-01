@@ -21,7 +21,9 @@ export class AppLayoutComponent {
   mainNav: NavItem[] = [
     { label: 'Dashboard', path: '/dashboard' },
     { label: 'Data Entry', path: '/data-entry' },
+    { label: 'Leave Tracker', path: '/leave-tracker' },
     { label: 'Release Planner', path: '/releases' },
+    { label: 'Teams-Dashboard', path: '/teams-dashboard' }
   ];
 
   adminNav: NavItem[] = [

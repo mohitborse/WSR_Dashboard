@@ -4,7 +4,9 @@ import { SprintsService } from '../../core/services/sprints.service';
 import { WsrService } from '../../core/services/wsr.service';
 import { TeamsService } from '../../core/services/teams.service';
 import { DeveloperSummaryComponent } from './developer-summary.component';
-import type { Sprint, Team } from '../../core/models';
+import type { Sprint, Team, WsrReportView } from '../../core/models';
+
+const COPY_DIVIDER = '-------------------------------------------';
 
 @Component({
   selector: 'app-developer-summaries',
@@ -22,17 +24,26 @@ export class DeveloperSummariesComponent implements OnInit {
   teams = signal<Team[]>([]);
   selectedSprintId = signal<string | null>(null);
   selectedTeamId = signal<string | null>(null);
-  rows = signal<any[]>([]);
+  selectedWeek = signal<number | null>(null);
+  rows = signal<WsrReportView[]>([]);
+
+  availableWeeks = computed(() =>
+    Array.from(new Set(this.rows().map((row) => row.week_number ?? 1))).sort((a, b) => a - b)
+  );
 
   filteredRows = computed(() => {
-    if (!this.selectedTeamId()) return this.rows();
-    return this.rows().filter((r) => r.team_id === this.selectedTeamId());
+    const teamId = this.selectedTeamId();
+    const week = this.selectedWeek();
+    return this.rows().filter((row) =>
+      (!teamId || row.team_id === teamId) &&
+      (week === null || (row.week_number ?? 1) === week)
+    );
   });
 
   byDeveloper = computed(() => {
     const map = new Map<string, { developer_id: string; developer_name: string; rows: any[] }>();
     for (const r of this.filteredRows()) {
-      const id = r.developer_id ?? r.developer_id?.toString() ?? r.developer_name ?? 'unknown';
+      const id = r.developer_id || r.developer_name || 'unknown';
       if (!map.has(id)) map.set(id, { developer_id: id, developer_name: r.developer_name ?? '—', rows: [] });
       map.get(id)!.rows.push(r);
     }
@@ -84,40 +95,31 @@ export class DeveloperSummariesComponent implements OnInit {
     }
   }
 
+  private copyDeveloperSection(
+    label: string,
+    developers: ReturnType<typeof this.byDeveloper>,
+    getText: (developer: ReturnType<typeof this.byDeveloper>[number]) => string
+  ) {
+    const text = developers
+      .map((developer) => [
+        developer.developer_name || '—',
+        `${label}:`,
+        getText(developer),
+      ].join('\n'))
+      .join(`\n${COPY_DIVIDER}\n`);
+    this.copyText(text);
+  }
+
   copyTasks() {
-    const lines: string[] = [];
-    for (const d of this.byDeveloper()) {
-      lines.push(d.developer_name || '—');
-      lines.push('Task:');
-      // prefer highlights, then comments, then a placeholder
-      lines.push(d.highlights || d.comments || '');
-      lines.push('');
-    }
-    this.copyText(lines.join('\n'));
+    this.copyDeveloperSection('Tasks', this.devsWithTasks(), (developer) => developer.highlights || developer.comments);
   }
 
   copyBlockers() {
-    const lines: string[] = [];
-    for (const d of this.byDeveloper()) {
-      if (!d.blockers) continue;
-      lines.push(d.developer_name || '—');
-      lines.push('Blocker:');
-      lines.push(d.blockers);
-      lines.push('');
-    }
-    this.copyText(lines.join('\n'));
+    this.copyDeveloperSection('Blockers', this.devsWithBlockers(), (developer) => developer.blockers);
   }
 
-  copyHighlights() {
-    const lines: string[] = [];
-    for (const d of this.byDeveloper()) {
-      if (!d.highlights) continue;
-      lines.push(d.developer_name || '—');
-      lines.push('Highlight:');
-      lines.push(d.highlights);
-      lines.push('');
-    }
-    this.copyText(lines.join('\n'));
+  copyComments() {
+    this.copyDeveloperSection('Comments', this.devsWithHighlights(), (developer) => developer.comments);
   }
 
   async ngOnInit(): Promise<void> {
@@ -133,6 +135,8 @@ export class DeveloperSummariesComponent implements OnInit {
 
   async loadForSprint(id: string | null) {
     this.selectedSprintId.set(id);
+    this.selectedTeamId.set(null);
+    this.selectedWeek.set(null);
     if (!id) {
       this.rows.set([]);
       return;
@@ -140,8 +144,8 @@ export class DeveloperSummariesComponent implements OnInit {
     this.loading.set(true);
     try {
       const data = await this.wsrSvc.getWsrReports({ sprintId: id });
-      this.rows.set(data as any[]);
-      this.selectedTeamId.set(null);
+      this.rows.set(data);
+      this.selectedWeek.set(this.availableWeeks()[0] ?? null);
     } finally {
       this.loading.set(false);
     }
