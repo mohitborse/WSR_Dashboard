@@ -109,7 +109,7 @@ export const INITIAL_TEAMS: Team[] = [
         members: [
             { id: 'tf5', name: 'Tushar Badakh', resource: 'Nitor', group: 'Dev' },
             { id: 'tf6', name: 'Pranita Chavan', resource: 'Nitor', group: 'Dev' },
-            { id: 'tf7', name: 'Ramaswamy Velmurgan', resource: 'InApp', group: 'Web Dev' },
+            { id: 'tf7', name: 'Ramaswamy Velmurgan', resource: 'InApp', group: 'Dev' },
             { id: 'tf8', name: 'Pranay Kharsamble', resource: 'Nitor', group: 'Dev', title: '(On Site)' },
             { id: 'tf9', name: 'Amalan Murugesan', resource: 'Gordian', group: 'Scrum Master', title: '(Scrum Master)' },
             { id: 'tf10', name: 'Hal Walters', resource: 'Gordian', group: 'Dev' },
@@ -292,8 +292,8 @@ export const INITIAL_TEAMS: Team[] = [
             { id: 'ui1', role: 'Product Manager', name: 'Thanh Nguyen' },
         ],
         members: [
-            { id: 'ui3', name: 'Suprabha Patil', resource: 'Nitor', group: 'Web Dev' },
-            { id: 'ui4', name: 'Danny Pouley', resource: 'Gordian', group: 'Web Dev' },
+            { id: 'ui3', name: 'Suprabha Patil', resource: 'Nitor', group: 'Dev' },
+            { id: 'ui4', name: 'Danny Pouley', resource: 'Gordian', group: 'Dev' },
             {
                 id: 'ui5',
                 name: 'Chris Nelson',
