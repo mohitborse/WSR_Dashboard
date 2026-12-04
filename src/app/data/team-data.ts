@@ -157,6 +157,7 @@ export const INITIAL_TEAMS: Team[] = [
         members: [
             { id: 'sm4', name: 'Pratik Balkunde', resource: 'Nitor', group: 'Dev' },
             { id: 'sm5', name: 'Swapnil Sawalakhe', resource: 'Nitor', group: 'Dev' },
+            { id: 'sm13', name: 'Parag Tarankanthiwa', resource: 'Nitor', group: 'QA' },
             { id: 'sm6', name: 'Srini Narla', resource: 'Gordian', group: 'Dev' },
             { id: 'sm7', name: 'Carrie Fleming', resource: 'Gordian', group: 'Dev' },
             { id: 'sm8', name: 'Andy Phan', resource: 'Gordian', group: 'Dev' },
@@ -164,7 +165,6 @@ export const INITIAL_TEAMS: Team[] = [
             { id: 'sm10', name: 'Jayakrishnan M.', resource: 'InApp', group: 'Dev' },
             { id: 'sm11', name: 'Akshaylal S.', resource: 'InApp', group: 'Dev' },
             { id: 'sm12', name: 'Onkar Joshi', resource: 'UST', group: 'QA', title: 'Will join in December from Apollo' },
-            { id: 'sm13', name: 'Parag Tarankanthiwa', resource: 'Nitor', group: 'QA' }
         ]
     },
 
@@ -368,6 +368,7 @@ export const INITIAL_TEAMS: Team[] = [
             { id: 'in8', name: 'Adarsh Kadam', resource: 'Nitor', group: 'Dev' },
             { id: 'in9', name: 'R M Satheesh', resource: 'Vendor', group: 'Dev' },
             { id: 'in10', name: 'Nair Meenakshi', resource: 'Vendor', group: 'Dev' },
+            { id: 'in11', name: 'M, Abhijit', resource: 'Vendor', group: 'Dev' },
         ]
     }
 
