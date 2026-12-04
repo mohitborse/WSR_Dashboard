@@ -20,7 +20,7 @@ export class TeamDashboardComponent {
 
 
 
-    groups: Group[] = ['Dev', 'QA', 'Other'];
+    groups: Group[] = ['Dev', 'QA', 'Web Dev', 'Scrum Master', 'Other'];
 
     leadRoles = [
         'Product Manager',
@@ -85,11 +85,15 @@ export class TeamDashboardComponent {
     }
 
     groupLabel(group: Group): string {
-        return {
+        const labels: Record<Group, string> = {
             Dev: 'Development',
             QA: 'Quality Assurance',
+            'Web Dev': 'Web Development',
+            'Scrum Master': 'Scrum Master',
             Other: 'Other / Unassigned'
-        }[group];
+        };
+
+        return labels[group];
     }
 
     resClass(resource: string): string {
