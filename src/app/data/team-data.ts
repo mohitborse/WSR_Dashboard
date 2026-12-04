@@ -60,13 +60,14 @@ export const INITIAL_TEAMS: Team[] = [
             { id: 'ap4', role: 'QA Lead', name: 'Borra, Nagavani' }
         ],
         members: [
+            { id: 'ap5', name: 'Dhokte, Paresh', resource: 'Gordian', group: 'Dev' },
             { id: 'ap5', name: 'Naydonov, Yegor', resource: 'Gordian', group: 'Dev' },
-            { id: 'ap6', name: 'Latha, Indrajith', resource: 'Vendor', group: 'Dev', title: 'Developer' },
             { id: 'ap7', name: 'Chaudhari, Gaurav', resource: 'Nitor', group: 'Dev' },
             { id: 'ap8', name: 'Choundiye, Rohan', resource: 'Nitor', group: 'Dev' },
+            { id: 'ap9', name: 'Rakesh, Salunkhe', resource: 'Nitor', group: 'Dev', title: 'till mid of January 2027' },
             { id: 'ap9', name: 'Borra, Nagavani', resource: 'Gordian', group: 'QA' },
-            { id: 'ap10', name: 'Morkal, Ashvini', resource: 'Nitor', group: 'QA' },
-            { id: 'ap11', name: 'Joshi, Onkar', resource: 'Unspecified', group: 'QA', title: 'Proxy' }
+            { id: 'ap10', name: 'Morkal, Ashvini', resource: 'Vendor', group: 'QA' },
+            { id: 'ap11', name: 'Bhoomika, Watane', resource: 'Vendor', group: 'QA' }
         ]
     },
 
