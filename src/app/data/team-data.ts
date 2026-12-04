@@ -78,15 +78,19 @@ export const INITIAL_TEAMS: Team[] = [
         id: 'pathfinder',
         name: 'Pathfinder',
         leads: [
-            { id: 'pf1', role: 'Manager', name: 'Kiran Rachmalla' }
+            { id: 'pf1', role: 'Product Manager', name: 'Kiran Rachmalla' },
+            { id: 'pf2', role: 'Product Owner', name: 'Ariel Garraway' },
+            { id: 'pf3', role: 'Tech Lead', name: 'Sourivanh Theuambounmy' },  
+            { id: 'pf4', role: 'QA Lead', name: 'Merlin Soumi' }
         ],
         members: [
-            { id: 'pf2', name: 'Pritesh Chaudhari', resource: 'Nitor', group: 'Other' },
-            { id: 'pf3', name: 'Swapnali', resource: 'Nitor', group: 'Other' },
-            { id: 'pf4', name: 'Emannual', resource: 'Gordian', group: 'Other' },
-            { id: 'pf5', name: 'Sou', resource: 'Gordian', group: 'Other' },
-            { id: 'pf6', name: 'Stephen', resource: 'Gordian', group: 'Other' },
-            { id: 'pf7', name: 'Ganesh Godase', resource: 'Nitor', group: 'Other' }
+            { id: 'pf5', name: 'Pritesh Chaudhari', resource: 'Nitor', group: 'Dev' },
+            { id: 'pf6', name: 'Swapnali Sabale', resource: 'Nitor', group: 'Dev' },
+            { id: 'pf7', name: 'Emmanuel Opoku', resource: 'Gordian', group: 'Dev' },
+            { id: 'pf8', name: 'Sourivanh Theuambounmy', resource: 'Gordian', group: 'Dev' },
+            { id: 'pf9', name: 'Stephen', resource: 'Gordian', group: 'Dev' },
+            { id: 'pf10', name: 'Ganesh Godase', resource: 'Nitor', group: 'QA' },
+            { id: 'pf11', name: 'Merlin Soumi', resource: 'Gordian', group: 'QA' }
         ]
     },
 
@@ -97,12 +101,22 @@ export const INITIAL_TEAMS: Team[] = [
         id: 'teamfire',
         name: 'TeamFire',
         leads: [
-            { id: 'tf1', role: 'Manager', name: 'Kiran Rachmalla' }
+            { id: 'tf1', role: 'Product Manager', name: 'Kiran Rachmalla' },
+            { id: 'tf2', role: 'Product Owner', name: 'Ariel Garraway' },
+            { id: 'tf3', role: 'Tech Lead', name: 'Raja Yenugu' },  
+            { id: 'tf4', role: 'QA Lead', name: 'Rekha Balla' }
         ],
         members: [
-            { id: 'tf2', name: 'Tushar', resource: 'Nitor', group: 'Other' },
-            { id: 'tf3', name: 'Pranita', resource: 'Nitor', group: 'Other' },
-            { id: 'tf4', name: 'raja', resource: 'Gordian', group: 'Other' }
+            { id: 'tf5', name: 'Tushar Badakh', resource: 'Nitor', group: 'Dev' },
+            { id: 'tf6', name: 'Pranita Chavan', resource: 'Nitor', group: 'Dev' },
+            { id: 'tf7', name: 'Ramaswamy Velmurgan', resource: 'InApp', group: 'Web Dev' },
+            { id: 'tf8', name: 'Pranay Kharsamble', resource: 'Nitor', group: 'Dev', title: '(On Site)' },
+            { id: 'tf9', name: 'Amalan Murugesan', resource: 'Gordian', group: 'Scrum Master', title: '(Scrum Master)' },
+            { id: 'tf10', name: 'Hal Walters', resource: 'Gordian', group: 'Dev' },
+            { id: 'tf11', name: 'Sanket Dudhe', resource: 'Vendor', group: 'QA' },
+            { id: 'tf12', name: 'Gokulnath Balamuqund', resource: 'Vendor', group: 'QA' },
+            { id: 'tf13', name: 'Rekha Balla', resource: 'Gordian', group: 'QA' },
+            { id: 'tf14', name: 'Monica Patil', resource: 'Nitor', group: 'QA' }
         ]
     },
 
@@ -121,7 +135,7 @@ export const INITIAL_TEAMS: Team[] = [
         members: [
             { id: 'sl5', name: 'Cullen Satterfield', resource: 'Gordian', group: 'Dev' },
             { id: 'sl6', name: 'Usha Pulipati', resource: 'Gordian', group: 'Dev' },
-            { id: 'sl7', name: 'Subhasish Paul', resource: 'Gordian', group: 'Dev' },
+            { id: 'sl7', name: 'Subhasish Paul', resource: 'Gordian', group: 'Dev', title: 'Tech Lead' },
             { id: 'sl8', name: 'Amit Pawade', resource: 'Nitor', group: 'Dev' },
             { id: 'sl9', name: 'Nitin Jadhav', resource: 'Nitor', group: 'Dev' },
             { id: 'sl10', name: 'Arti Shinde', resource: 'Nitor', group: 'QA' },
@@ -146,12 +160,11 @@ export const INITIAL_TEAMS: Team[] = [
             { id: 'sm6', name: 'Srini Narla', resource: 'Gordian', group: 'Dev' },
             { id: 'sm7', name: 'Carrie Fleming', resource: 'Gordian', group: 'Dev' },
             { id: 'sm8', name: 'Andy Phan', resource: 'Gordian', group: 'Dev' },
-            { id: 'sm9', name: 'Mathew Thachireth', resource: 'Vendor', group: 'Dev' },
-            { id: 'sm10', name: 'Jayakrishnan M.', resource: 'Vendor', group: 'Dev' },
-            { id: 'sm11', name: 'Akshaylal S.', resource: 'Vendor', group: 'Dev' },
-            { id: 'sm12', name: 'Onkar Joshi', resource: 'Unspecified', group: 'Dev', title: 'Will join in December from Apollo' },
-            { id: 'sm13', name: 'Parag Tarankanthiwa', resource: 'Nitor', group: 'QA' },
-            { id: 'sm14', name: 'Onkar Joshi', resource: 'Unspecified', group: 'QA' }
+            { id: 'sm9', name: 'Mathew Thachireth', resource: 'InApp', group: 'Dev' },
+            { id: 'sm10', name: 'Jayakrishnan M.', resource: 'InApp', group: 'Dev' },
+            { id: 'sm11', name: 'Akshaylal S.', resource: 'InApp', group: 'Dev' },
+            { id: 'sm12', name: 'Onkar Joshi', resource: 'UST', group: 'QA', title: 'Will join in December from Apollo' },
+            { id: 'sm13', name: 'Parag Tarankanthiwa', resource: 'Nitor', group: 'QA' }
         ]
     },
 
@@ -161,9 +174,17 @@ export const INITIAL_TEAMS: Team[] = [
     {
         id: 'e-gordian',
         name: 'E-Gordian',
-        leads: [],
+        leads: [
+            { id: 'eg3', name: 'Kevin Wood', role: 'Product Manager' },
+            { id: 'eg4', name: 'Katherine Tanner', role: 'Product Owner' },
+            { id: 'eg5', name: 'Kevin Wood', role: 'Tech Lead' },
+            { id: 'eg6', name: 'Nikhil Deshmukh', role: 'QA Lead' }
+        ],
         members: [
-            { id: 'eg1', name: 'Nikhil Deshmukh', resource: 'Nitor', group: 'Other' }
+            { id: 'eg1', name: 'Nikhil Deshmukh', resource: 'Nitor', group: 'QA' },
+            { id: 'eg2', name: 'Vivek Mapare', resource: 'Gordian', group: 'Dev' },
+            { id: 'eg4', name: 'Soumya P', resource: 'Vendor', group: 'Dev' },
+            { id: 'eg5', name: 'Mithun Dave', resource: 'Nitor', group: 'Dev' },
         ]
     },
 
@@ -184,11 +205,11 @@ export const INITIAL_TEAMS: Team[] = [
             { id: 'ff6', name: 'Mapare Vivek', resource: 'Gordian', group: 'Dev' },
             { id: 'ff7', name: 'Phillips Kristina', resource: 'Gordian', group: 'Dev' },
             { id: 'ff8', name: 'Hoskins Ken', resource: 'Gordian', group: 'Dev' },
-            { id: 'ff9', name: 'Katherine Tanner', resource: 'Gordian', group: 'Dev' },
             { id: 'ff10', name: 'Kameron Kutz', resource: 'Gordian', group: 'Dev' },
             { id: 'ff11', name: 'P, Soumya', resource: 'Vendor', group: 'Dev' },
             { id: 'ff12', name: 'Dave Mithun', resource: 'Nitor', group: 'Dev' },
-            { id: 'ff13', name: 'Deshmukh, Nikhil', resource: 'Nitor', group: 'QA' }
+            { id: 'ff13', name: 'Deshmukh, Nikhil', resource: 'Nitor', group: 'QA' },
+            { id: 'ff14', name: 'Shubham khot', resource: 'InApp', group: 'QA' }
         ]
     },
 
@@ -256,8 +277,8 @@ export const INITIAL_TEAMS: Team[] = [
             { id: 'sf4', name: 'Mukul Chaudhary', resource: 'Vendor', group: 'Dev' },
             { id: 'sf5', name: 'Ashu Garg', resource: 'Vendor', group: 'Dev' },
             { id: 'sf6', name: 'Aashna Tyagi', resource: 'Vendor', group: 'Dev' },
-            { id: 'sf7', name: 'Suyash More', resource: 'Nitor', group: 'Dev' },
-            { id: 'sf8', name: 'Sonia Thakur', resource: 'Vendor', group: 'QA' }
+            { id: 'sf8', name: 'Sonia Thakur', resource: 'Vendor', group: 'QA' },
+            { id: 'sf7', name: 'Suyash More', resource: 'Nitor', group: 'Dev' }
         ]
     },
 
@@ -266,14 +287,13 @@ export const INITIAL_TEAMS: Team[] = [
     // =====================================================
     {
         id: 'ui-team',
-        name: 'UI Team',
+        name: 'UI Marketing Team',
         leads: [
             { id: 'ui1', role: 'Product Manager', name: 'Thanh Nguyen' },
-            { id: 'ui2', role: 'Product Owner', name: 'Thanh Nguyen' }
         ],
         members: [
-            { id: 'ui3', name: 'Suprabha Patil', resource: 'Nitor', group: 'Dev' },
-            { id: 'ui4', name: 'Danny Pouley', resource: 'Unspecified', group: 'Dev' },
+            { id: 'ui3', name: 'Suprabha Patil', resource: 'Nitor', group: 'Web Dev' },
+            { id: 'ui4', name: 'Danny Pouley', resource: 'Gordian', group: 'Web Dev' },
             {
                 id: 'ui5',
                 name: 'Chris Nelson',
@@ -336,9 +356,9 @@ export const INITIAL_TEAMS: Team[] = [
         id: 'identifiers-neurons',
         name: 'Team Identifiers + Neurons',
         leads: [
-            { id: 'in1', role: 'Manager', name: 'Byars David' },
             { id: 'in2', role: 'Product Manager', name: 'Considine Audrey' },
             { id: 'in3', role: 'Product Owner', name: 'Miragliya Mario' },
+            { id: 'in1', role: 'Manager', name: 'Byars David' },
             { id: 'in4', role: 'Tech Lead', name: 'Kumar Senthil' },
             { id: 'in5', role: 'Tech Lead', name: 'Krishnan Maya' },
             { id: 'in6', role: 'QA Lead', name: 'Kadam Adarsh' }
@@ -346,7 +366,8 @@ export const INITIAL_TEAMS: Team[] = [
         members: [
             { id: 'in7', name: 'Saurabh Kumbhare', resource: 'Nitor', group: 'Dev' },
             { id: 'in8', name: 'Adarsh Kadam', resource: 'Nitor', group: 'Dev' },
-            { id: 'in9', name: 'R M Satheesh', resource: 'InApp', group: 'Dev' }
+            { id: 'in9', name: 'R M Satheesh', resource: 'Vendor', group: 'Dev' },
+            { id: 'in10', name: 'Nair Meenakshi', resource: 'Vendor', group: 'Dev' },
         ]
     }
 

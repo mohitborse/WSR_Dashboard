@@ -92,6 +92,11 @@ jobs:
           fi
 
           echo "Build output verified successfully"
+
+          # GitHub Pages returns 404.html for direct SPA route refreshes.
+          # Serve the Angular shell for those requests while preserving the URL.
+          cp dist/wsr-dashboard/browser/index.html dist/wsr-dashboard/browser/404.html
+
           ls -la dist/wsr-dashboard/browser
 
       # 7. Upload GitHub Pages artifact

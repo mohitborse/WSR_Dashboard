@@ -1,4 +1,4 @@
-export type Group = 'Dev' | 'QA' | 'Other';
+export type Group = 'Dev' | 'QA' | 'Other' | 'Web Dev';
 
 export interface Member {
   id: string;
